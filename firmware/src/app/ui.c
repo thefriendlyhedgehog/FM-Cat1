@@ -86,8 +86,8 @@ void ui_input_only(void) {
     if(released & (1u<<B_FX)) {ui.message=0;ui.caption_dirty=1;}
     if(buttons & (1u<<B_SEL)) {        /* SEL + white keys 1-4: the track to record into; its cat plays */
         for(k=0;k<OM_TRACKS;k++) if(down & (1u<<WHITE_K[k])) {
-            char name[8]={'T','R','A','C','K',' ',(char)('1'+k),0};
-            om_seq_select(k); ui_say(name,om_bank_name(om_bank())); ui.status_dirty=1;
+            static const char *const name[OM_TRACKS]={"TRACK 1","TRACK 2","TRACK 3","TRACK 4"}; /* ui_say keeps the pointer */
+            om_seq_select(k); ui_say(name[k],om_bank_name(om_bank())); ui.status_dirty=1;
         }
         down=0;
     }
