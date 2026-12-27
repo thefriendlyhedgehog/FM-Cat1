@@ -12,6 +12,6 @@ if [ "${FMO_TEST_BANK:-0}" = 1 ]; then
     TEST_FLAGS='-DFMO_SAMPLE_BANK_HEADER="fmo_test_bank.h"'
 fi
 $CC $TEST_FLAGS -O2 -ffp-contract=off -std=c99 -Wall -Wextra -Wno-unused-function -Wno-unused-parameter \
-    -DOM_HOST -Ifirmware/src -Ifirmware/src/dsp -Ibuild/gen -o build/host/omni_host host/omni_host.c \
+    -DOM_HOST -D_DEFAULT_SOURCE -Ifirmware/src -Ifirmware/src/dsp -Ibuild/gen -o build/host/omni_host host/omni_host.c \
     firmware/src/dsp/omni.c -lm
 echo "host: build/host/omni_host"
